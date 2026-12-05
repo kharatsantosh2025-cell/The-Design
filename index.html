@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Thumbnail Design Agency</title>
+  <meta name="description" content="We design high-impact YouTube thumbnails that make people stop scrolling and start watching." />
+  <meta name="keywords" content="YouTube thumbnail design, thumbnail agency, thumbnail redesign" />
+  <meta property="og:title" content="YouTube Thumbnail Design Agency" />
+  <meta property="og:description" content="High-impact YouTube thumbnails that make people stop scrolling and start watching." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/jpeg" href="public/logo.jpg" />
+  <link rel="apple-touch-icon" href="public/logo.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            inter: ['Inter','Helvetica Neue','sans-serif'],
+            manrope: ['Manrope','Inter','sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Firebase SDKs -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { 
+      getAuth, 
+      createUserWithEmailAndPassword, 
+      signInWithEmailAndPassword, 
+      signOut, 
+      onAuthStateChanged 
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { 
+      getDatabase, 
+      ref, 
+      push, 
+      set 
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCGR-Y0su-rSZcQZF4nUpLTHY7FdEv6JgQ",
+      authDomain: "design-website-23d5c.firebaseapp.com",
+      databaseURL: "https://design-website-23d5c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "design-website-23d5c",
+      storageBucket: "design-website-23d5c.firebasestorage.app",
+      messagingSenderId: "298429782802",
+      appId: "1:298429782802:web:6b651b271e6f0d46e5f1cb",
+      measurementId: "G-2NMYT4J0TM"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    window.firebaseAuth = {
+      auth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    };
+
+    window.firebaseDB = {
+      db,
+      ref,
+      push,
+      set
+    };
+
+    onAuthStateChanged(auth, user => {
+      const navAuthBtn = document.getElementById('nav-auth-btn');
+      const navLogoutBtn = document.getElementById('nav-logout-btn');
+      const heroAuthBtn = document.getElementById('hero-auth-btn');
+      const heroLogoutBtn = document.getElementById('hero-logout-btn');
+      const mobileAuthBtn = document.getElementById('mobile-auth-btn');
+      const mobileLogoutBtn = document.getElementById('mobile-logout-btn');
+      const footerLogoutBtn = document.getElementById('footer-logout-btn');
+
+      if (user) {
+        if (navAuthBtn) navAuthBtn.classList.add('hidden');
+        if (navLogoutBtn) navLogoutBtn.classList.remove('hidden');
+        if (heroAuthBtn) heroAuthBtn.classList.add('hidden');
+        if (heroLogoutBtn) heroLogoutBtn.classList.remove('hidden');
+        if (mobileAuthBtn) mobileAuthBtn.classList.add('hidden');
+        if (mobileLogoutBtn) mobileLogoutBtn.classList.remove('hidden');
+        if (footerLogoutBtn) footerLogoutBtn.classList.remove('hidden');
+      } else {
+        if (navAuthBtn) navAuthBtn.classList.remove('hidden');
+        if (navLogoutBtn) navLogoutBtn.classList.add('hidden');
+        if (heroAuthBtn) heroAuthBtn.classList.remove('hidden');
+        if (heroLogoutBtn) heroLogoutBtn.classList.add('hidden');
+        if (mobileAuthBtn) mobileAuthBtn.classList.remove('hidden');
+        if (mobileLogoutBtn) mobileLogoutBtn.classList.add('hidden');
+        if (footerLogoutBtn) footerLogoutBtn.classList.add('hidden');
+      }
+    });
+  </script>
+
+  <style>
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter','Helvetica Neue',sans-serif;background:#fff;color:#000;overflow-x:hidden}
+
+    .reveal{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .stagger>*{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+    .stagger.visible>*:nth-child(1){opacity:1;transform:translateY(0);transition-delay:0s}
+    .stagger.visible>*:nth-child(2){opacity:1;transform:translateY(0);transition-delay:.1s}
+    .stagger.visible>*:nth-child(3){opacity:1;transform:translateY(0);transition-delay:.2s}
+    .stagger.visible>*:nth-child(4){opacity:1;transform:translateY(0);transition-delay:.3s}
+    .stagger.visible>*:nth-child(5){opacity:1;transform:translateY(0);transition-delay:.4s}
+    .stagger.visible>*:nth-child(6){opacity:1;transform:translateY(0);transition-delay:.5s}
+    .stagger.visible>*:nth-child(7){opacity:1;transform:translateY(0);transition-delay:.6s}
+    .stagger.visible>*:nth-child(8){opacity:1;transform:translateY(0);transition-delay:.7s}
+
+    #navbar{transition:background .4s,border-color .4s}
+    #navbar.scrolled{background:rgba(0,0,0,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+
+    .hero-hl{font-family:'Manrope',sans-serif;font-weight:800;line-height:1.0;letter-spacing:-0.025em;font-size:clamp(3.2rem,8.5vw,8.5rem)}
+
+    .marquee-wrap{overflow:hidden}
+    .marquee-track{display:flex;gap:4rem;width:max-content;animation:marquee 24s linear infinite}
+    .marquee-track:hover{animation-play-state:paused}
+    @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+    .thumb-card{overflow:hidden;cursor:pointer;position:relative}
+    .thumb-card img{transition:transform .6s cubic-bezier(.22,1,.36,1);display:block;width:100%;height:100%;object-fit:cover}
+    .thumb-card:hover img{transform:scale(1.07)}
+    .thumb-card:focus-visible{outline:2px solid #000;outline-offset:2px}
+
+    .ba-wrapper{position:relative;overflow:hidden;cursor:col-resize;user-select:none}
+    .ba-after{position:absolute;inset:0;overflow:hidden}
+    .ba-divider{position:absolute;top:0;bottom:0;width:2px;background:#fff;z-index:10}
+    .ba-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:2px;box-shadow:0 2px 16px rgba(0,0,0,.5)}
+
+    .service-card{transition:border-color .3s ease,transform .3s ease,box-shadow .3s ease}
+    .service-card:hover{border-color:#000!important;transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.08)}
+
+    #lightbox{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.96);align-items:center;justify-content:center}
+    #lightbox.open{display:flex}
+    #lightbox-img{max-width:90vw;max-height:88vh;object-fit:contain;border-radius:2px}
+
+    #contact-modal{display:none;position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:1rem}
+    #contact-modal.open{display:flex}
+    .modal-box{background:#fff;color:#000;width:100%;max-width:520px;padding:3rem 2.5rem;animation:modalIn .35s cubic-bezier(.22,1,.36,1)}
+    @keyframes modalIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .form-input{width:100%;border:1px solid #e5e7eb;padding:.8rem 1rem;font-family:inherit;font-size:.875rem;outline:none;transition:border-color .2s;background:#fff;color:#000}
+    .form-input:focus{border-color:#000}
+    .form-input.err{border-color:#ef4444}
+    .err-msg{color:#ef4444;font-size:.72rem;margin-top:.25rem;display:none}
+    .err-msg.show{display:block}
+
+    #mobile-menu{display:none;position:fixed;inset:0;z-index:800;background:#000;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem}
+    #mobile-menu.open{display:flex}
+
+    .btn-w{display:inline-block;background:#fff;color:#000;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;padding:.9rem 2.2rem;transition:background .25s,color .25s,transform .2s;cursor:pointer;border:1.5px solid #fff;white-space:nowrap}
+    .btn-w:hover{background:transparent;color:#fff;transform:translateY(-2px)}
+    .btn-o{display:inline-block;border:1.5px solid rgba(255,255,255,.35);color:#fff;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;padding:.9rem 2.2rem;transition:border-color .25s,transform .2s;cursor:pointer;white-space:nowrap}
+    .btn-o:hover{border-color:#fff;transform:translateY(-2px)}
+    .btn-b{display:inline-block;background:#000;color:#fff;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;padding:.9rem 2.4rem;transition:background .25s,color .25s,transform .2s;cursor:pointer;border:1.5px solid #000}
+    .btn-b:hover{background:transparent;color:#000;transform:translateY(-2px)}
+
+    .section-label{font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;font-weight:600}
+    .rule{border:none;border-top:1px solid currentColor;opacity:.1}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 px-6 md:px-12 py-5 flex items-center justify-between">
+  <a href="#hero" class="flex items-center" aria-label="Home"><img src="public/logo.jpg" alt="Logo" class="h-10 w-10 object-contain rounded-sm" /></a>
+  <ul class="hidden md:flex items-center gap-10">
+    <li><a href="#process"    class="text-white/60 hover:text-white text-xs font-semibold tracking-widest uppercase transition-colors">Work Process</a></li>
+    <li><a href="#experience" class="text-white/60 hover:text-white text-xs font-semibold tracking-widest uppercase transition-colors">Experience</a></li>
+    <li><a href="#services"   class="text-white/60 hover:text-white text-xs font-semibold tracking-widest uppercase transition-colors">Services</a></li>
+    <li><button onclick="openClubModal()" class="text-white/90 hover:text-white text-xs font-bold tracking-widest uppercase transition-all flex items-center gap-1.5 px-3 py-1.5 border border-white/20 hover:border-white">Exclusive Club</button></li>
+  </ul>
+  <button id="nav-auth-btn" onclick="openContact()" class="hidden md:inline-block btn-w">Get Started</button>
+  <button id="nav-logout-btn" onclick="handleSignOut()" class="hidden md:inline-block btn-o text-xs">Log Out</button>
+  <button id="hamburger" class="md:hidden text-white p-2 focus:outline-none" aria-label="Open menu">
+    <div class="w-6 h-0.5 bg-white mb-1.5"></div>
+    <div class="w-6 h-0.5 bg-white mb-1.5"></div>
+    <div class="w-4 h-0.5 bg-white"></div>
+  </button>
+</nav>
+
+<div id="mobile-menu" aria-hidden="true">
+  <a href="#process"         onclick="closeMobile()" class="text-white text-2xl font-manrope font-bold tracking-widest uppercase">Work Process</a>
+  <a href="#experience"      onclick="closeMobile()" class="text-white text-2xl font-manrope font-bold tracking-widest uppercase">Experience</a>
+  <a href="#services"        onclick="closeMobile()" class="text-white text-2xl font-manrope font-bold tracking-widest uppercase">Services</a>
+  <button id="mobile-auth-btn" onclick="closeMobile(); openContact();" class="text-white text-2xl font-manrope font-bold tracking-widest uppercase border border-white/30 px-6 py-2">Get Started</button>
+  <button id="mobile-logout-btn" onclick="closeMobile(); handleSignOut();" class="hidden text-white text-2xl font-manrope font-bold tracking-widest uppercase border border-white/30 px-6 py-2">Log Out</button>
+  <button onclick="closeMobile(); openClubModal();" class="text-white text-2xl font-manrope font-bold tracking-widest uppercase border border-white/30 px-6 py-2">Exclusive Club</button>
+</div>
+
+<!-- HERO -->
+<section id="hero" class="min-h-screen bg-black flex flex-col justify-center relative overflow-hidden pt-20">
+  <div class="absolute inset-0 opacity-[0.035]" style="background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:80px 80px" aria-hidden="true"></div>
+  <div class="relative z-10 px-6 md:px-12 lg:px-20 max-w-screen-xl mx-auto w-full">
+    <h1 class="hero-hl text-white mt-6 reveal" style="transition-delay:.12s">
+      THUMBNAILS<br>THAT<br>DEMAND<br>ATTENTION.
+    </h1>
+    <div class="mt-10 flex flex-col md:flex-row md:items-end md:justify-between gap-8 reveal" style="transition-delay:.22s">
+      <p class="text-white/40 text-sm max-w-xs leading-relaxed font-light">
+        We design high-impact YouTube thumbnails that make people stop scrolling and start watching.
+      </p>
+      <div class="flex gap-4 flex-wrap">
+        <a href="#process" class="btn-w">Our Process</a>
+        <button id="hero-auth-btn" onclick="openContact()" class="btn-o">Get Started</button>
+        <button id="hero-logout-btn" onclick="handleSignOut()" class="hidden btn-o">Log Out</button>
+      </div>
+    </div>
+    <hr class="rule border-white mt-16 reveal" style="transition-delay:.3s" />
+    <div class="grid grid-cols-3 gap-6 mt-10 pb-20 stagger">
+      <div>
+        <p class="text-white font-manrope font-extrabold" style="font-size:clamp(1.5rem,3.2vw,2.8rem)">YEARS OF</p>
+        <p class="text-white/30 text-xs mt-1 tracking-widest uppercase">Experience</p>
+      </div>
+      <div>
+        <p class="text-white font-manrope font-extrabold" style="font-size:clamp(2rem,4vw,3.5rem)">100+</p>
+        <p class="text-white/30 text-xs mt-1 tracking-widest uppercase">Thumbnails Delivered</p>
+      </div>
+      <div>
+        <p class="text-white font-manrope font-extrabold" style="font-size:clamp(2rem,4vw,3.5rem)">CTR</p>
+        <p class="text-white/30 text-xs mt-1 tracking-widest uppercase">Focused Design</p>
+      </div>
+    </div>
+  </div>
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-25 reveal" style="transition-delay:.7s">
+    <span class="text-white text-xs tracking-widest uppercase">Scroll</span>
+    <div class="w-px h-10 bg-white animate-pulse"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="bg-black border-t border-b border-white/[0.07] py-4 marquee-wrap">
+  <div class="marquee-track">
+    <span class="text-white/20 text-xs font-semibold tracking-widest uppercase">Thumbnail Design &nbsp;·&nbsp; CTR Optimised &nbsp;·&nbsp; Thumbnail Redesign &nbsp;·&nbsp; Custom Concepts &nbsp;·&nbsp; Viewer Retention &nbsp;·&nbsp; Brand Identity &nbsp;·&nbsp; YouTube Growth &nbsp;·&nbsp;</span>
+    <span class="text-white/20 text-xs font-semibold tracking-widest uppercase">Thumbnail Design &nbsp;·&nbsp; CTR Optimised &nbsp;·&nbsp; Thumbnail Redesign &nbsp;·&nbsp; Custom Concepts &nbsp;·&nbsp; Viewer Retention &nbsp;·&nbsp; Brand Identity &nbsp;·&nbsp; YouTube Growth &nbsp;·&nbsp;</span>
+  </div>
+</div>
+
+<!-- WORK PROCESS -->
+<section id="process" class="bg-white py-28 px-6 md:px-12 lg:px-20">
+  <div class="max-w-screen-xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-16 gap-6">
+      <div class="reveal">
+        <h2 class="font-manrope font-extrabold text-black mt-3" style="font-size:clamp(2.2rem,5vw,4rem);letter-spacing:-.025em;line-height:1">Work Process.</h2>
+      </div>
+      <p class="text-black/40 text-sm max-w-sm leading-relaxed reveal" style="transition-delay:.1s">
+        From script insight to high-CTR execution — delivered with precision and speed.
+      </p>
+    </div>
+
+    <!-- Process Steps Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-black/[0.08] stagger" style="border:1px solid rgba(0,0,0,.08)">
+      
+      <!-- Step 01 -->
+      <div class="service-card bg-white p-8 flex flex-col justify-between border border-transparent">
+        <div>
+          <span class="text-black/30 font-manrope font-extrabold text-2xl tracking-tight">01</span>
+          <h3 class="font-manrope font-extrabold text-lg text-black mt-4 mb-2">Script Analysis</h3>
+          <p class="text-black/55 text-xs leading-relaxed">
+            We extract the core hook, viewer emotion, and critical narrative angles directly from your video data and script.
+          </p>
+        </div>
+        <div class="pt-6 mt-6 border-t border-black/[0.06]">
+          <span class="text-[10px] text-black/30 tracking-widest uppercase font-semibold">Data &amp; Hook Mining</span>
+        </div>
+      </div>
+
+      <!-- Step 02 -->
+      <div class="service-card bg-white p-8 flex flex-col justify-between border border-transparent">
+        <div>
+          <span class="text-black/30 font-manrope font-extrabold text-2xl tracking-tight">02</span>
+          <h3 class="font-manrope font-extrabold text-lg text-black mt-4 mb-2">CTR Strategy</h3>
+          <p class="text-black/55 text-xs leading-relaxed">
+            We formulate and stress-test high-converting visual concepts paired with optimized titles to maximize click curiosity.
+          </p>
+        </div>
+        <div class="pt-6 mt-6 border-t border-black/[0.06]">
+          <span class="text-[10px] text-black/30 tracking-widest uppercase font-semibold">Concept &amp; Title Match</span>
+        </div>
+      </div>
+
+      <!-- Step 03 -->
+      <div class="service-card bg-white p-8 flex flex-col justify-between border border-transparent">
+        <div>
+          <span class="text-black/30 font-manrope font-extrabold text-2xl tracking-tight">03</span>
+          <h3 class="font-manrope font-extrabold text-lg text-black mt-4 mb-2">Precision Design</h3>
+          <p class="text-black/55 text-xs leading-relaxed">
+            Crafting tailored focal points, lighting contrast, and clean typography engineered to stand out instantly across feeds.
+          </p>
+        </div>
+        <div class="pt-6 mt-6 border-t border-black/[0.06]">
+          <span class="text-[10px] text-black/30 tracking-widest uppercase font-semibold">High-Impact Visuals</span>
+        </div>
+      </div>
+
+      <!-- Step 04 -->
+      <div class="service-card bg-white p-8 flex flex-col justify-between border border-transparent">
+        <div>
+          <span class="text-black/30 font-manrope font-extrabold text-2xl tracking-tight">04</span>
+          <h3 class="font-manrope font-extrabold text-lg text-black mt-4 mb-2">Rapid Delivery</h3>
+          <p class="text-black/55 text-xs leading-relaxed">
+            Prompt finalization and asset handover formatted for immediate publishing, keeping your content schedule on track.
+          </p>
+        </div>
+        <div class="pt-6 mt-6 border-t border-black/[0.06]">
+          <span class="text-[10px] text-black/30 tracking-widest uppercase font-semibold">Fast Turnaround</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="bg-black py-28 px-6 md:px-12 lg:px-20">
+  <div class="max-w-screen-xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-16 gap-6">
+      <div class="reveal">
+        <h2 class="font-manrope font-extrabold text-white mt-3" style="font-size:clamp(2.2rem,5vw,4rem);letter-spacing:-.025em;line-height:1">Experience<br>That Shows.</h2>
+      </div>
+    </div>
+    <div class="mb-16">
+      <p class="section-label text-white/25 mb-6 reveal">Before &amp; After Redesigns</p>
+      <div id="experience-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 stagger"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="bg-white py-28 px-6 md:px-12 lg:px-20">
+  <div class="max-w-screen-xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-16 gap-6">
+      <div class="reveal">
+        <h2 class="font-manrope font-extrabold text-black mt-3" style="font-size:clamp(2.2rem,5vw,4rem);letter-spacing:-.025em;line-height:1">What We Do.</h2>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-px stagger" style="background:rgba(0,0,0,.08);border:1px solid rgba(0,0,0,.08)">
+      <div class="service-card bg-white p-10 flex flex-col gap-6 border border-transparent">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <div>
+          <h3 class="font-manrope font-extrabold text-xl mb-3">YouTube Thumbnail Design</h3>
+          <p class="text-black/45 text-sm leading-relaxed">Custom-crafted thumbnails built from scratch. Designed to maximise click-through rate and reinforce your channel identity.</p>
+        </div>
+        <div class="mt-auto pt-6 border-t border-black/[0.06]">
+          <span class="text-xs text-black/25 tracking-widest uppercase font-semibold">From concept to file</span>
+        </div>
+      </div>
+      <div class="service-card bg-white p-10 flex flex-col gap-6 border border-transparent">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        <div>
+          <h3 class="font-manrope font-extrabold text-xl mb-3">Thumbnail Redesign</h3>
+          <p class="text-black/45 text-sm leading-relaxed">Existing thumbnails underperforming? We analyse and rebuild them with modern design principles that command attention and drive clicks.</p>
+        </div>
+        <div class="mt-auto pt-6 border-t border-black/[0.06]">
+          <span class="text-xs text-black/25 tracking-widest uppercase font-semibold">Revive &amp; convert</span>
+        </div>
+      </div>
+      <div class="service-card bg-white p-10 flex flex-col gap-6 border border-transparent">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <div>
+          <h3 class="font-manrope font-extrabold text-xl mb-3">Custom Thumbnail Concepts</h3>
+          <p class="text-black/45 text-sm leading-relaxed">Strategic concepts developed around your channel style, target audience, and content niche — built to stand out in any feed.</p>
+        </div>
+        <div class="mt-auto pt-6 border-t border-black/[0.06]">
+          <span class="text-xs text-black/25 tracking-widest uppercase font-semibold">Strategy + design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-black border-t border-white/[0.07] px-6 md:px-12 py-12">
+  <div class="max-w-screen-xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+    <div>
+      <p class="font-manrope font-extrabold text-white text-xl uppercase" style="letter-spacing:.22em"></p>
+      <p class="text-white/25 text-xs mt-1.5">Premium YouTube Thumbnail Design</p>
+    </div>
+    <div class="flex gap-8 flex-wrap items-center">
+      <div class="flex flex-col">
+        <span class="text-white/25 text-[10px] font-semibold tracking-widest uppercase mb-1">Email</span>
+        <a href="mailto:admin@hellothedesigningworld.com" class="text-white/60 hover:text-white transition-colors text-xs font-semibold tracking-widest uppercase">admin@hellothedesigningworld.com</a>
+      </div>
+      <button id="footer-logout-btn" onclick="handleSignOut()" class="hidden text-white/35 hover:text-white transition-colors text-xs font-semibold tracking-widest uppercase">Log Out</button>
+    </div>
+    <p class="text-white/15 text-xs">&copy; <span id="year"></span> All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" role="dialog" aria-modal="true" onclick="closeLightbox(event)">
+  <button onclick="closeLightbox()" class="absolute top-5 right-7 text-white/40 hover:text-white text-4xl font-light leading-none z-10" aria-label="Close preview">&times;</button>
+  <img id="lightbox-img" src="" alt="" />
+</div>
+
+<!-- EXCLUSIVE CLUB MODAL -->
+<div id="club-modal" role="dialog" aria-modal="true" onclick="closeClubOutside(event)" style="display:none;position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.65);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:1rem;">
+  <div class="modal-box bg-white text-black max-w-lg w-full p-5 sm:p-6 relative border border-black/10 max-h-[92vh] overflow-y-auto">
+    <div class="flex items-start justify-between mb-2">
+      <div>
+        <div class="inline-block bg-black text-white text-[9px] tracking-widest uppercase font-bold px-1.5 py-0.5 mb-1">Private Access</div>
+        <h3 class="font-manrope font-extrabold text-xl tracking-tight leading-tight">Exclusive Club</h3>
+        <p class="text-black/50 text-[11px] tracking-wider uppercase font-medium">1-on-1 Direct Text Messaging with Executive Operator</p>
+      </div>
+      <button onclick="closeClubModal()" class="text-black/30 hover:text-black text-2xl font-light leading-none -mt-1" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="border-t border-b border-black/10 py-2 my-2 space-y-1">
+      <div class="flex items-start gap-1.5 text-[11px] text-black/70 leading-snug">
+        <span class="font-bold text-black">&bull;</span>
+        <span><strong>Direct 1-on-1 Messaging:</strong> Instant access to brainstorm, plan, and critique thumbnails.</span>
+      </div>
+      <div class="flex items-start gap-1.5 text-[11px] text-black/70 leading-snug">
+        <span class="font-bold text-black">&bull;</span>
+        <span><strong>Bespoke Design Strategy:</strong> Tailored visual positioning &amp; CTR-optimised roadmaps.</span>
+      </div>
+      <div class="flex items-start gap-1.5 text-[11px] text-black/70 leading-snug">
+        <span class="font-bold text-black">&bull;</span>
+        <span><strong>Strictly Limited Slots:</strong> Limited spots per week for dedicated executive execution.</span>
+      </div>
+    </div>
+
+    <form id="club-form" novalidate onsubmit="handleClubSubmit(event)">
+      <div class="flex flex-col gap-2 mt-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label for="club-name" class="block text-[10px] font-semibold tracking-widest uppercase text-black/50 mb-0.5">Your Name *</label>
+            <input class="form-input !py-1.5 !px-2.5 text-xs" type="text" id="club-name" placeholder="John Smith" required />
+            <p class="err-msg" id="err-club-name">Please enter your name.</p>
+          </div>
+          <div>
+            <label for="club-channel" class="block text-[10px] font-semibold tracking-widest uppercase text-black/50 mb-0.5">YouTube Channel *</label>
+            <input class="form-input !py-1.5 !px-2.5 text-xs" type="text" id="club-channel" placeholder="@YourChannel" required />
+            <p class="err-msg" id="err-club-channel">Please enter your channel name.</p>
+          </div>
+        </div>
+        <div>
+          <label for="club-contact" class="block text-[10px] font-semibold tracking-widest uppercase text-black/50 mb-0.5">Direct Contact (WhatsApp / Telegram / Email) *</label>
+          <input class="form-input !py-1.5 !px-2.5 text-xs" type="text" id="club-contact" placeholder="+1 ... or @handle or email" required />
+          <p class="err-msg" id="err-club-contact">Please provide your direct contact.</p>
+        </div>
+        <div>
+          <label for="club-needs" class="block text-[10px] font-semibold tracking-widest uppercase text-black/50 mb-0.5">Design &amp; Strategy Focus</label>
+          <textarea class="form-input !py-1.5 !px-2.5 text-xs" id="club-needs" rows="1" placeholder="Weekly video schedule or specific design needs..."></textarea>
+        </div>
+        <!-- CAPTCHA -->
+        <div>
+          <label class="block text-[10px] font-semibold tracking-widest uppercase text-black/50 mb-1">Human Verification *</label>
+          <div class="flex items-center gap-2 mb-1">
+            <div id="captcha-display" class="flex-1 bg-black/[0.04] border border-black/10 px-3 py-1.5 font-manrope font-extrabold text-base tracking-widest text-black select-none text-center" style="letter-spacing:.25em;font-style:italic;user-select:none"></div>
+            <button type="button" onclick="regenerateCaptcha()" class="text-black/40 hover:text-black transition-colors text-[11px] font-semibold tracking-widest uppercase border border-black/15 hover:border-black px-2.5 py-1.5 whitespace-nowrap" title="Get a new CAPTCHA">&#8635; New</button>
+          </div>
+          <input class="form-input !py-1.5 !px-2.5 text-xs" type="text" id="club-captcha" placeholder="Enter the code above" autocomplete="off" />
+          <p class="err-msg" id="err-club-captcha">Incorrect code. Please try again.</p>
+        </div>
+
+        <button type="submit" id="club-btn" class="btn-b w-full text-center py-2.5 mt-1 text-xs">Request Exclusive Access</button>
+
+        <div id="club-error" class="hidden text-center py-2 bg-red-50 border border-red-100 mt-1">
+          <p id="club-error-msg" class="text-xs font-semibold text-red-500">Failed to submit request. Please try again.</p>
+        </div>
+
+        <div id="club-success" class="hidden text-center py-2 bg-black/[0.03] border border-black/[0.08] mt-1">
+          <p class="text-xs font-semibold text-black">✓ Request submitted. An executive operator will contact you directly if a weekly slot is open.</p>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- AUTH / SIGN UP MODAL -->
+<div id="contact-modal" role="dialog" aria-modal="true" onclick="closeContactOutside(event)">
+  <div class="modal-box">
+    <div class="flex items-start justify-between mb-6">
+      <div>
+        <span class="text-[10px] tracking-widest uppercase font-semibold text-black/40 block mb-1">Client Access</span>
+        <h3 id="auth-title" class="font-manrope font-extrabold text-2xl tracking-tight">Sign Up.</h3>
+        <p id="auth-subtitle" class="text-black/40 text-xs mt-1">Create an account to start your thumbnail projects.</p>
+      </div>
+      <button onclick="closeContact()" class="text-black/25 hover:text-black text-3xl font-light leading-none" aria-label="Close">&times;</button>
+    </div>
+
+    <!-- Mode Switcher Tabs -->
+    <div class="flex border-b border-black/10 mb-6">
+      <button type="button" id="tab-signup" onclick="setAuthMode('signup')" class="pb-2 text-xs font-semibold tracking-widest uppercase border-b-2 border-black text-black mr-6 transition-all">Sign Up</button>
+      <button type="button" id="tab-signin" onclick="setAuthMode('signin')" class="pb-2 text-xs font-semibold tracking-widest uppercase border-b-2 border-transparent text-black/40 hover:text-black transition-all">Sign In</button>
+    </div>
+
+    <form id="auth-form" novalidate onsubmit="handleAuthSubmit(event)">
+      <div class="flex flex-col gap-4">
+        <div id="field-name-wrap">
+          <label for="auth-name" class="block text-xs font-semibold tracking-widest uppercase text-black/40 mb-2">Full Name / Channel *</label>
+          <input class="form-input" type="text" id="auth-name" placeholder="John Smith or @YourChannel" autocomplete="name" />
+          <p class="err-msg" id="err-auth-name">Please enter your name or channel name.</p>
+        </div>
+
+        <div>
+          <label for="auth-email" class="block text-xs font-semibold tracking-widest uppercase text-black/40 mb-2">Email Address *</label>
+          <input class="form-input" type="email" id="auth-email" placeholder="name@domain.com" autocomplete="email" />
+          <p class="err-msg" id="err-auth-email">Please enter a valid email address.</p>
+        </div>
+
+        <div>
+          <label for="auth-pass" class="block text-xs font-semibold tracking-widest uppercase text-black/40 mb-2">Password *</label>
+          <input class="form-input" type="password" id="auth-pass" placeholder="••••••••" autocomplete="new-password" />
+          <p class="err-msg" id="err-auth-pass">Password must be at least 6 characters.</p>
+        </div>
+
+        <div id="field-confirm-wrap">
+          <label for="auth-confirm" class="block text-xs font-semibold tracking-widest uppercase text-black/40 mb-2">Confirm Password *</label>
+          <input class="form-input" type="password" id="auth-confirm" placeholder="••••••••" autocomplete="new-password" />
+          <p class="err-msg" id="err-auth-confirm">Passwords do not match.</p>
+        </div>
+
+        <div id="auth-error" class="hidden text-center py-3 bg-red-50 border border-red-100">
+          <p id="auth-error-msg" class="text-xs font-semibold text-red-500"></p>
+        </div>
+
+        <button type="submit" id="auth-submit-btn" class="btn-b w-full text-center mt-2">Create Account</button>
+
+        <div id="auth-success" class="hidden text-center py-3 bg-black/[0.03] border border-black/[0.08]">
+          <p id="auth-success-msg" class="text-xs font-semibold text-black">✓ Account created successfully!</p>
+        </div>
+
+        <div class="text-center pt-2">
+          <button type="button" id="auth-toggle-btn" onclick="toggleAuthMode()" class="text-xs text-black/40 hover:text-black tracking-wider transition-colors">
+            Already have an account? <span class="text-black font-semibold underline">Sign In</span>
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- PORTFOLIO DATA -->
+<script>
+/*
+  PORTFOLIO DATA - Edit this to add your images
+  Steps:
+  1. Place image files in /public/portfolio/
+  2. Add an entry: { src:"public/portfolio/your-image.jpg", alt:"Description", category:"work" }
+  category can be: "work" | "experience" | "both"
+
+  For Before/After:
+  { before:"public/portfolio/before.jpg", after:"public/portfolio/after.jpg", label:"Label" }
+*/
+const PORTFOLIO = [
+  { src: "public/portfolio/redesign-1.png", alt: "Money Rules to Millionaire Mindset Redesign", category: "experience" },
+  { src: "public/portfolio/redesign-2.jpg", alt: "Financial Planning to The Hidden Money Secret Redesign", category: "experience" },
+  { src: "public/portfolio/redesign-3.png", alt: "Investment Roadmap to Power of Compound Interest Redesign", category: "experience" },
+  { src: "public/portfolio/redesign-4.png", alt: "Portfolio Management to Manage Wealth Like Top 1% Redesign", category: "experience" },
+  { src: "public/portfolio/redesign-5.png", alt: "Retirement Plan to Get Financial Free Early Redesign", category: "experience" },
+  { src: "public/portfolio/redesign-6.jpg", alt: "Best Investment to Grow Money Without Efforts Redesign", category: "experience" }
+];
+const BEFORE_AFTER = [];
+</script>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+}, { passive: true });
+
+let menuOpen = false;
+const mobileMenu = document.getElementById('mobile-menu');
+document.getElementById('hamburger').addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  mobileMenu.classList.toggle('open', menuOpen);
+  document.body.style.overflow = menuOpen ? 'hidden' : '';
+});
+function closeMobile() {
+  menuOpen = false;
+  mobileMenu.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal,.stagger').forEach(el => obs.observe(el));
+
+const lightbox    = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+function openLightbox(src, alt) {
+  lightboxImg.src = src; lightboxImg.alt = alt || '';
+  lightbox.classList.add('open'); document.body.style.overflow = 'hidden';
+}
+function closeLightbox(e) {
+  if (!e || e.target === lightbox || e.currentTarget.tagName === 'BUTTON') {
+    lightbox.classList.remove('open'); document.body.style.overflow = '';
+  }
+}
+
+const contactModal = document.getElementById('contact-modal');
+function openContact()  { contactModal.classList.add('open');    document.body.style.overflow = 'hidden'; }
+function closeContact() { contactModal.classList.remove('open'); document.body.style.overflow = ''; }
+function closeContactOutside(e) { if (e.target === contactModal) closeContact(); }
+
+let authMode = 'signup';
+function setAuthMode(mode) {
+  authMode = mode;
+  const isSignUp = mode === 'signup';
+  document.getElementById('auth-title').textContent = isSignUp ? 'Sign Up.' : 'Sign In.';
+  document.getElementById('auth-subtitle').textContent = isSignUp 
+    ? 'Create an account to start your thumbnail projects.' 
+    : 'Welcome back. Sign in to access your projects.';
+  
+  document.getElementById('field-name-wrap').style.display = isSignUp ? 'block' : 'none';
+  document.getElementById('field-confirm-wrap').style.display = isSignUp ? 'block' : 'none';
+  document.getElementById('auth-submit-btn').textContent = isSignUp ? 'Create Account' : 'Sign In';
+  
+  const tabSignup = document.getElementById('tab-signup');
+  const tabSignin = document.getElementById('tab-signin');
+  if (isSignUp) {
+    tabSignup.className = 'pb-2 text-xs font-semibold tracking-widest uppercase border-b-2 border-black text-black mr-6 transition-all';
+    tabSignin.className = 'pb-2 text-xs font-semibold tracking-widest uppercase border-b-2 border-transparent text-black/40 hover:text-black transition-all';
+    document.getElementById('auth-toggle-btn').innerHTML = 'Already have an account? <span class="text-black font-semibold underline">Sign In</span>';
+  } else {
+    tabSignin.className = 'pb-2 text-xs font-semibold tracking-widest uppercase border-b-2 border-black text-black transition-all';
+    tabSignup.className = 'pb-2 text-xs font-semibold tracking-widest uppercase border-b-2 border-transparent text-black/40 hover:text-black mr-6 transition-all';
+    document.getElementById('auth-toggle-btn').innerHTML = "Don't have an account? <span class=\"text-black font-semibold underline\">Sign Up</span>";
+  }
+
+  document.querySelectorAll('#auth-form .err-msg').forEach(el => el.classList.remove('show'));
+  document.querySelectorAll('#auth-form .form-input').forEach(el => el.classList.remove('err'));
+  document.getElementById('auth-success').classList.add('hidden');
+  const authError = document.getElementById('auth-error');
+  if (authError) authError.classList.add('hidden');
+}
+
+function toggleAuthMode() {
+  setAuthMode(authMode === 'signup' ? 'signin' : 'signup');
+}
+
+/* ── Exclusive Club Modal ── */
+const clubModal = document.getElementById('club-modal');
+function openClubModal()  { clubModal.style.display = 'flex';  document.body.style.overflow = 'hidden'; regenerateCaptcha(); }
+function closeClubModal() { clubModal.style.display = 'none';  document.body.style.overflow = ''; }
+function closeClubOutside(e) { if (e.target === clubModal) closeClubModal(); }
+
+document.addEventListener('keydown', e => { 
+  if (e.key === 'Escape') { closeLightbox(); closeContact(); closeClubModal(); } 
+});
+
+/* ── CAPTCHA ── */
+let _captchaAnswer = '';
+function generateCaptchaText() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = '';
+  for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+  return code;
+}
+function regenerateCaptcha() {
+  _captchaAnswer = generateCaptchaText();
+  const display = document.getElementById('captcha-display');
+  if (display) display.textContent = _captchaAnswer;
+  const input = document.getElementById('club-captcha');
+  if (input) { input.value = ''; input.classList.remove('err'); }
+  const err = document.getElementById('err-club-captcha');
+  if (err) err.classList.remove('show');
+}
+document.addEventListener('DOMContentLoaded', regenerateCaptcha);
+
+async function handleClubSubmit(e) {
+  e.preventDefault();
+  const name = document.getElementById('club-name').value.trim();
+  const channel = document.getElementById('club-channel').value.trim();
+  const contact = document.getElementById('club-contact').value.trim();
+  const needs = document.getElementById('club-needs').value.trim();
+  const successBox = document.getElementById('club-success');
+  const errorBox = document.getElementById('club-error');
+  const errorMsg = document.getElementById('club-error-msg');
+
+  if (successBox) successBox.classList.add('hidden');
+  if (errorBox) errorBox.classList.add('hidden');
+
+  let valid = true;
+  const setErr = (id, show) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('show', show);
+  };
+
+  if (!name) { setErr('err-club-name', true); valid = false; } else { setErr('err-club-name', false); }
+  if (!channel) { setErr('err-club-channel', true); valid = false; } else { setErr('err-club-channel', false); }
+  if (!contact) { setErr('err-club-contact', true); valid = false; } else { setErr('err-club-contact', false); }
+
+  const captchaInput = document.getElementById('club-captcha');
+  const captchaOk = captchaInput && captchaInput.value.trim().toUpperCase() === _captchaAnswer;
+  if (captchaInput) captchaInput.classList.toggle('err', !captchaOk);
+  const captchaErr = document.getElementById('err-club-captcha');
+  if (captchaErr) captchaErr.classList.toggle('show', !captchaOk);
+  if (!captchaOk) valid = false;
+
+  if (!valid) return;
+
+  const btn = document.getElementById('club-btn');
+  btn.textContent = 'Submitting Request...';
+  btn.disabled = true;
+
+  try {
+    if (!window.firebaseDB || !window.firebaseDB.db) {
+      throw new Error("Database connection not ready. Please try again in a moment.");
+    }
+
+    const { db, ref, push, set } = window.firebaseDB;
+    const submissionsRef = ref(db, 'submissions');
+    const newSubmissionRef = push(submissionsRef);
+
+    await set(newSubmissionRef, {
+      name: name,
+      channel: channel,
+      contact: contact,
+      needs: needs || "",
+      createdAt: new Date().toISOString(),
+      timestamp: Date.now()
+    });
+
+    btn.textContent = 'Request Exclusive Access';
+    btn.disabled = false;
+    if (successBox) successBox.classList.remove('hidden');
+    document.getElementById('club-form').reset();
+    regenerateCaptcha();
+  } catch (err) {
+    console.error("Submission error:", err);
+    btn.textContent = 'Request Exclusive Access';
+    btn.disabled = false;
+    if (errorMsg) errorMsg.textContent = err.message || "Failed to submit request. Please try again.";
+    if (errorBox) errorBox.classList.remove('hidden');
+  }
+}
+
+function makeThumb(src, alt, onClick) {
+  const card = document.createElement('div');
+  card.className = 'thumb-card aspect-video';
+  card.setAttribute('tabindex', '0');
+  card.setAttribute('role', 'button');
+  card.setAttribute('aria-label', 'Preview: ' + alt);
+  const img = document.createElement('img');
+  img.src = src; img.alt = alt; img.loading = 'lazy';
+  img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block';
+  card.appendChild(img);
+  card.addEventListener('click', onClick);
+  card.addEventListener('keydown', e => { if (e.key === 'Enter') onClick(); });
+  return card;
+}
+
+function makePlaceholder(dark) {
+  const card = document.createElement('div');
+  card.className = 'aspect-video flex items-center justify-center ' + (dark ? 'bg-white/[0.04]' : 'bg-black/[0.04]');
+  if (!dark) {
+    card.innerHTML = '<div class="text-center p-4"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" class="mx-auto mb-2" style="opacity:.15"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><p class="text-black/15 text-xs tracking-widest uppercase">Your Thumbnail</p></div>';
+  } else {
+    card.innerHTML = '<p class="text-white/15 text-xs tracking-widest uppercase text-center px-3">Your Work</p>';
+  }
+  return card;
+}
+
+function buildPortfolio() {
+  const grid = document.getElementById('portfolio-grid');
+  if (!grid) return;
+  const work = PORTFOLIO.filter(p => p.category === 'work' || p.category === 'both');
+  if (work.length === 0) {
+    for (let i = 0; i < 6; i++) grid.appendChild(makePlaceholder(false));
+  } else {
+    work.forEach(item => grid.appendChild(makeThumb(item.src, item.alt, () => openLightbox(item.src, item.alt))));
+  }
+}
+
+function buildExperience() {
+  const expGrid = document.getElementById('experience-grid');
+  if (!expGrid) return;
+  const exp = PORTFOLIO.filter(p => p.category === 'experience' || p.category === 'both');
+  if (exp.length === 0) {
+    for (let i = 0; i < 6; i++) expGrid.appendChild(makePlaceholder(true));
+  } else {
+    exp.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'thumb-card aspect-video border border-white/10 hover:border-white/40 transition-colors bg-white/[0.02]';
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', 'Preview: ' + item.alt);
+      const img = document.createElement('img');
+      img.src = item.src; img.alt = item.alt; img.loading = 'lazy';
+      img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block';
+      card.appendChild(img);
+      card.addEventListener('click', () => openLightbox(item.src, item.alt));
+      card.addEventListener('keydown', e => { if (e.key === 'Enter') openLightbox(item.src, item.alt); });
+      expGrid.appendChild(card);
+    });
+  }
+}
+
+async function handleSignOut() {
+  if (window.firebaseAuth && window.firebaseAuth.auth) {
+    try {
+      await window.firebaseAuth.signOut(window.firebaseAuth.auth);
+    } catch (err) {
+      console.error("Sign out error:", err);
+    }
+  }
+  openContact();
+}
+
+async function handleAuthSubmit(e) {
+  e.preventDefault();
+  const nameEl    = document.getElementById('auth-name');
+  const emailEl   = document.getElementById('auth-email');
+  const passEl    = document.getElementById('auth-pass');
+  const confirmEl = document.getElementById('auth-confirm');
+  const errorBox  = document.getElementById('auth-error');
+  const errorMsg  = document.getElementById('auth-error-msg');
+  const successBox = document.getElementById('auth-success');
+  const successMsg = document.getElementById('auth-success-msg');
+
+  if (errorBox) errorBox.classList.add('hidden');
+  if (successBox) successBox.classList.add('hidden');
+
+  const isSignUp = authMode === 'signup';
+  let valid = true;
+
+  const validate = (el, errId, condition) => {
+    const ok = condition();
+    el.classList.toggle('err', !ok);
+    const err = document.getElementById(errId);
+    if (err) err.classList.toggle('show', !ok);
+    if (!ok) valid = false;
+  };
+
+  if (isSignUp) {
+    validate(nameEl, 'err-auth-name', () => nameEl.value.trim().length > 0);
+  }
+
+  validate(emailEl, 'err-auth-email', () => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim()));
+  validate(passEl, 'err-auth-pass', () => passEl.value.length >= 6);
+
+  if (isSignUp) {
+    validate(confirmEl, 'err-auth-confirm', () => confirmEl.value === passEl.value && confirmEl.value.length > 0);
+  }
+
+  if (!valid) return;
+
+  const btn = document.getElementById('auth-submit-btn');
+  btn.textContent = isSignUp ? 'Creating Account...' : 'Signing In...';
+  btn.disabled = true;
+
+  const email = emailEl.value.trim();
+  const password = passEl.value;
+
+  try {
+    if (!window.firebaseAuth) {
+      throw new Error("Firebase SDK loading...");
+    }
+
+    const { auth, createUserWithEmailAndPassword, signInWithEmailAndPassword } = window.firebaseAuth;
+
+    if (isSignUp) {
+      await createUserWithEmailAndPassword(auth, email, password);
+      btn.textContent = 'Create Account';
+      btn.disabled = false;
+      successMsg.textContent = '✓ Account created successfully! Redirecting...';
+      successBox.classList.remove('hidden');
+      document.getElementById('auth-form').reset();
+      setTimeout(() => {
+        closeContact();
+        successBox.classList.add('hidden');
+      }, 1000);
+    } else {
+      await signInWithEmailAndPassword(auth, email, password);
+      btn.textContent = 'Sign In';
+      btn.disabled = false;
+      successMsg.textContent = '✓ Welcome back. Signed in successfully!';
+      successBox.classList.remove('hidden');
+      document.getElementById('auth-form').reset();
+      setTimeout(() => {
+        closeContact();
+        successBox.classList.add('hidden');
+      }, 1000);
+    }
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = isSignUp ? 'Create Account' : 'Sign In';
+    console.error("Firebase auth error:", err);
+
+    let displayError = "An error occurred. Please try again.";
+
+    if (isSignUp) {
+      if (err.code === "auth/email-already-in-use") {
+        displayError = "User already exists. Please sign in";
+      } else if (err.code === "auth/invalid-email") {
+        displayError = "Please enter a valid email address";
+      } else if (err.code === "auth/weak-password") {
+        displayError = "Password should be at least 6 characters";
+      } else {
+        displayError = err.message || "Unable to sign up. Please try again";
+      }
+    } else {
+      if (
+        err.code === "auth/invalid-credential" ||
+        err.code === "auth/user-not-found" ||
+        err.code === "auth/wrong-password" ||
+        err.code === "auth/invalid-login-credentials"
+      ) {
+        displayError = "Email or password is incorrect";
+      } else if (err.code === "auth/invalid-email") {
+        displayError = "Please enter a valid email address";
+      } else if (err.code === "auth/too-many-requests") {
+        displayError = "Too many failed attempts. Please try again later";
+      } else {
+        displayError = "Email or password is incorrect";
+      }
+    }
+
+    errorMsg.textContent = displayError;
+    errorBox.classList.remove('hidden');
+  }
+}
+
+buildPortfolio();
+buildExperience();
+</script>
+</body>
+</html>
